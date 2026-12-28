@@ -4,9 +4,12 @@
 
 ## 构建与测试
 
+克隆时可使用 `git clone --recurse-submodules`。下方命令会按仓库锁定的版本初始化私有依赖。
+
 需要 **CMake 3.25+**、支持 C++20 的编译器（GCC、Clang 或 MSVC）及 Python 3。Ninja 可选，不要求预装第三方 C++ 依赖。
 
 ```sh
+git submodule update --init --recursive
 cmake -S . -B build
 cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure

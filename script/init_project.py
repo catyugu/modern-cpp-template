@@ -83,6 +83,8 @@ def parse_args():
 
 
 def is_skipped(relative):
+    if relative.parent == Path("third_party"):  # Vendored source directories
+        return True
     return any(
         fnmatch.fnmatchcase(part, pattern)
         for part in relative.parts

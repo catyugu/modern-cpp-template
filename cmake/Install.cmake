@@ -6,6 +6,8 @@ set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/myproject")
 install(TARGETS myproject EXPORT myprojectTargets FILE_SET HEADERS)
 install(FILES "${PROJECT_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DOCDIR}")
+install(FILES third_party/expected/COPYING third_party/tinyxml2/LICENSE.txt
+    DESTINATION "${CMAKE_INSTALL_DOCDIR}/third_party")
 install(EXPORT myprojectTargets
     NAMESPACE myproject::
     DESTINATION "${package_dir}")

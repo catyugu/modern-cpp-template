@@ -95,6 +95,8 @@ def placeholders(root):
     """Report any text file that still carries a template placeholder."""
     found = []
     for path in sorted(root.rglob("*")):
+        if root / "third_party" in path.parents and path.parent != root / "third_party":
+            continue
         if not path.is_file():
             continue
         data = path.read_bytes()

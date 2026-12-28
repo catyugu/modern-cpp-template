@@ -9,6 +9,7 @@
 从本模板创建新仓库后，在项目根目录执行：
 
 ```sh
+git submodule update --init --recursive
 python script/init_project.py
 ```
 
@@ -55,6 +56,8 @@ script/              项目初始化脚本（仅模板仓库）
 ## 第三方依赖
 
 依赖在 [`cmake/Dependencies.cmake`](cmake/Dependencies.cmake) 中获取和链接，安装包需要的依赖直接在 `cmake/myprojectConfig.cmake.in` 中声明。优先复用父项目 target 或兼容的安装包，否则由 CPM 下载固定版本。父项目提供的 target 由父项目保证兼容性。
+
+`third_party/` 下的两个私有依赖由 Git submodule 锁定。克隆时使用 `git clone --recurse-submodules`，切换版本后执行 `git submodule update --init --recursive`。拟合实现通过 `tl::expected`（INTERFACE）传递错误，XML 输出使用 tinyxml2（OBJECT）。两种安装包都包含所需实现和许可证，下游无需查找这两个库。
 
 Eigen 只在本库内部使用，且不出现在公开头文件中，因此用 `$<BUILD_INTERFACE:...>` 保持为构建期依赖：安装后的静态包不要求消费方提供 Eigen。fmt 是真实的静态链接依赖，静态安装包会为消费方保留这条链接要求。共享库两种都不要求。
 

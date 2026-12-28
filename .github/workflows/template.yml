@@ -26,6 +26,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
+        with:
+          submodules: recursive
       - uses: ./.github/actions/setup-build-tools
         with:
           cmake: '3.25.2'

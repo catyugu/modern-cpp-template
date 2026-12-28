@@ -9,6 +9,9 @@ int main()
     const std::array<myproject::Sample, 3> samples {{{0, 1}, {1, 3}, {2, 5}}};
     const auto fit = myproject::fit_line(samples);
     std::cout << myproject::format_fit(fit) << '\n';
+    if (!myproject::format_fit_xml(fit).starts_with("<fit slope=")) {
+        return 1;
+    }
     if (std::abs(fit.slope - 2.0) > 1e-12 || std::abs(fit.predict(4) - 9.0) > 1e-12) {
         return 1;
     }
