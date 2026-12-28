@@ -93,8 +93,6 @@ target_sources(myproject PUBLIC
 target_include_directories(myproject PRIVATE src)
 target_link_libraries(myproject PRIVATE
     $<BUILD_INTERFACE:myproject_options>
-    $<BUILD_INTERFACE:myproject_expected>
-    $<BUILD_INTERFACE:myproject_tinyxml2>
 )
 
 # C++20 是 myproject 向使用方发布的唯一要求
