@@ -1,10 +1,8 @@
 [submodule "third_party/expected"]
 	path = third_party/expected
 	url = https://github.com/TartanLlama/expected.git
-	# v1.1.0
-	update = checkout
+	branch = master
 [submodule "third_party/tinyxml2"]
 	path = third_party/tinyxml2
 	url = https://github.com/leethomason/tinyxml2.git
-	# 11.0.0
-	update = checkout
+	branch = master

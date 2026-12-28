@@ -9,7 +9,7 @@ function(myproject_require_submodule name file)
        AND NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${name}/.git")
         find_package(Git REQUIRED)
         execute_process(
-            COMMAND "${GIT_EXECUTABLE}" submodule update --init --recursive --checkout -- "${name}"
+            COMMAND "${GIT_EXECUTABLE}" submodule update --init --recursive -- "${name}"
             WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
             COMMAND_ERROR_IS_FATAL ANY)
     endif()

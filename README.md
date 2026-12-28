@@ -59,7 +59,7 @@ script/              项目初始化脚本（仅模板仓库）
 
 独立构建默认只初始化缺失的子模块，已有检出保持不变。用 `-DMYPROJECT_UPDATE_SUBMODULES=OFF` 禁止自动初始化。作为子项目时默认关闭，源码齐全时无需 Git。
 
-`third_party/` 下的两个私有依赖由主仓库的 gitlink 锁定到精确提交，发布标签见 `.gitmodules` 注释。升级时检出目标标签，连同更新后的注释一起提交子模块指针。克隆时使用 `git clone --recurse-submodules`，切换版本后执行 `git submodule update --init --recursive`。拟合实现通过 `tl::expected`（INTERFACE）传递错误，XML 输出使用 tinyxml2（OBJECT）。两种安装包都包含所需实现和许可证，下游无需查找这两个库。
+`third_party/` 下的两个私有依赖由主仓库的 gitlink 锁定到精确提交。`.gitmodules` 中的 `branch = master` 指定 `git submodule update --remote` 跟踪的分支。升级后需提交新的子模块指针。克隆时使用 `git clone --recurse-submodules`，切换版本后执行 `git submodule update --init --recursive`。拟合实现通过 `tl::expected`（INTERFACE）传递错误，XML 输出使用 tinyxml2（OBJECT）。两种安装包都包含所需实现和许可证，下游无需查找这两个库。
 
 Eigen 只在本库内部使用，且不出现在公开头文件中，因此用 `$<BUILD_INTERFACE:...>` 保持为构建期依赖：安装后的静态包不要求消费方提供 Eigen。fmt 是真实的静态链接依赖，静态安装包会为消费方保留这条链接要求。共享库两种都不要求。
 
