@@ -38,6 +38,7 @@ cmake/                   构建选项、依赖与安装包配置
 | 选项 | 作用 |
 | --- | --- |
 | `BUILD_SHARED_LIBS=ON` | 构建共享库；默认构建静态库 |
+| `@@UPPER@@_UPDATE_SUBMODULES=OFF` | 禁止初始化缺失的子模块（嵌入父项目时默认关闭） |
 | `@@UPPER@@_BUILD_TESTS=OFF` | 关闭测试 |
 | `@@UPPER@@_BUILD_EXAMPLES=OFF` | 关闭示例 |
 | `@@UPPER@@_BUILD_BENCHMARK=OFF` | 关闭基准测试 |
