@@ -1,4 +1,4 @@
-# MyProject
+# modern-cpp-template
 
 一个基于 CMake 的跨平台 C++20 库模板。以直线最小二乘拟合为例：Eigen 负责计算，fmt 负责结果输出；包含单元测试、示例、基准测试和 CI，支持独立构建、源码嵌入和安装后使用。
 
