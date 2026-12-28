@@ -53,7 +53,7 @@ endif()
 # 独立构建默认全开；作为子项目时默认只构建库目标
 option(MYPROJECT_BUILD_EXAMPLES "build examples" ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_BUILD_TESTS "build tests" ${PROJECT_IS_TOP_LEVEL})
-option(MYPROJECT_BUILD_TOOLS "build tools" ${PROJECT_IS_TOP_LEVEL})
+option(MYPROJECT_BUILD_BENCHMARK "build benchmark" ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_WERROR "treat warnings in this project as errors" ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_INSTALL "install library and CMake package" ${PROJECT_IS_TOP_LEVEL})
 
@@ -154,6 +154,6 @@ if(MYPROJECT_BUILD_TESTS)
     add_subdirectory(tests)
 endif()
 
-if(MYPROJECT_BUILD_TOOLS)
-    add_subdirectory(tools)
+if(MYPROJECT_BUILD_BENCHMARK)
+    add_subdirectory(benchmark)
 endif()

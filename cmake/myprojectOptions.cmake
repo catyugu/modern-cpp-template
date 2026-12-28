@@ -55,7 +55,7 @@ if(PROJECT_IS_TOP_LEVEL)
     )
 
     # -rdynamic 只对最终的可执行目标有意义（Linux 上让栈回溯带符号名），因此只作用于本仓库
-    # 自己的测试/示例/工具。注意 $<PLATFORM_ID> 的匹配区分大小写：写 linux 恒为假
+    # 自己的测试/示例/基准测试。注意 $<PLATFORM_ID> 的匹配区分大小写：写 linux 恒为假
     target_link_options(myproject_options INTERFACE
         $<$<AND:$<PLATFORM_ID:Linux>,${_MYPROJECT_GNU_FRONTEND}>:-rdynamic>
     )

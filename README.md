@@ -1,6 +1,6 @@
 # MyProject
 
-一个基于 CMake 的跨平台 C++20 库模板。以直线最小二乘拟合为例：Eigen 负责计算，fmt 负责结果输出；包含单元测试、示例、命令行工具和 CI，支持独立构建、源码嵌入和安装后使用。
+一个基于 CMake 的跨平台 C++20 库模板。以直线最小二乘拟合为例：Eigen 负责计算，fmt 负责结果输出；包含单元测试、示例、基准测试和 CI，支持独立构建、源码嵌入和安装后使用。
 
 ## 快速开始
 
@@ -20,7 +20,7 @@ cmake --build build --config Debug
 ctest --test-dir build -C Debug --output-on-failure
 ```
 
-独立构建在单配置生成器下默认使用 Debug。首次配置时，如未找到已安装的依赖，CPM 会自动下载所需源码。`myproject_example` 展示库调用，`myproject_fit examples/samples.txt` 从两列文本数据中拟合直线。
+独立构建在单配置生成器下默认使用 Debug。首次配置时，如未找到已安装的依赖，CPM 会自动下载所需源码。`myproject_example` 展示库调用，`myproject_benchmark` 测量 `fit_line` 的平均单次耗时，建议使用 Release 构建。
 
 ## 项目结构
 
@@ -29,7 +29,7 @@ include/myproject/   公共头文件
 src/                 库实现与私有头文件
 tests/               GoogleTest 单元测试
 examples/            示例程序
-tools/               独立命令行工具
+benchmark/           性能基准测试
 cmake/               构建选项、依赖与安装包配置
 .github/             CI 脚本（scripts/）、工作流（workflows/）与复合 Action（actions/）
 script/              项目初始化脚本（仅模板仓库）
@@ -46,11 +46,11 @@ script/              项目初始化脚本（仅模板仓库）
 | `BUILD_SHARED_LIBS=ON` | 构建共享库；默认构建静态库 |
 | `MYPROJECT_BUILD_TESTS=OFF` | 关闭测试 |
 | `MYPROJECT_BUILD_EXAMPLES=OFF` | 关闭示例 |
-| `MYPROJECT_BUILD_TOOLS=OFF` | 关闭工具 |
+| `MYPROJECT_BUILD_BENCHMARK=OFF` | 关闭基准测试 |
 | `MYPROJECT_INSTALL=OFF` | 关闭安装及 CMake 包导出 |
 | `MYPROJECT_WERROR=OFF` | 不将本项目的编译警告视为错误 |
 
-独立构建默认开启测试、示例、工具和安装；作为子项目时这些功能默认关闭。初始化后，选项中的 `MYPROJECT` 会替换为新项目名的大写形式。
+独立构建默认开启测试、示例、基准测试和安装；作为子项目时这些功能默认关闭。初始化后，选项中的 `MYPROJECT` 会替换为新项目名的大写形式。
 
 ## 第三方依赖
 

@@ -1,0 +1,3 @@
+add_executable(myproject_benchmark main.cpp)
+target_link_libraries(myproject_benchmark PRIVATE myproject::myproject myproject_options)
+myproject_stage_runtime(myproject_benchmark)
