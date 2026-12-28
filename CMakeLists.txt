@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22)
+cmake_minimum_required(VERSION 3.25...4.0)
 
 # 同一份源码经两条路径被引入时（两个子项目各自 add_subdirectory 本仓库），目标会被重复定义；
 # 已在构建树里就退出，让后一处复用已有目标。
@@ -57,11 +57,6 @@ option(MYPROJECT_BUILD_BENCHMARK "build benchmark" ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_WERROR "treat warnings in this project as errors" ${PROJECT_IS_TOP_LEVEL})
 option(MYPROJECT_INSTALL "install library and CMake package" ${PROJECT_IS_TOP_LEVEL})
 
-# 安装布局变量（CMAKE_INSTALL_LIBDIR 等）必须在第一次使用 ${CMAKE_INSTALL_*} 之前 include：
-# 变量在命令执行时展开，否则 $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}> 只在某个依赖
-# 恰好先 include 它时才非空，依赖一变导出目标就静默丢掉 include 目录
-include(GNUInstallDirs)
-
 include(cmake/myprojectOptions.cmake)
 
 # Automatically discover new source and header files on reconfiguration.
@@ -75,12 +70,7 @@ file(GLOB_RECURSE MYPROJECT_SOURCES CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/src/*.c++"
 )
 file(GLOB_RECURSE MYPROJECT_HEADERS CONFIGURE_DEPENDS
-    "${PROJECT_SOURCE_DIR}/include/*.h"
-    "${PROJECT_SOURCE_DIR}/include/*.hpp"
-    "${PROJECT_SOURCE_DIR}/include/*.hxx"
-    "${PROJECT_SOURCE_DIR}/include/*.inl"
-    "${PROJECT_SOURCE_DIR}/include/*.ipp"
-    "${PROJECT_SOURCE_DIR}/include/*.tpp"
+    "${PROJECT_SOURCE_DIR}/include/*"
 )
 file(GLOB_RECURSE MYPROJECT_PRIVATE_HEADERS CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/src/*.h"
@@ -91,17 +81,15 @@ file(GLOB_RECURSE MYPROJECT_PRIVATE_HEADERS CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/src/*.tpp"
 )
 
-add_library(myproject ${MYPROJECT_SOURCES} ${MYPROJECT_HEADERS} ${MYPROJECT_PRIVATE_HEADERS})
+add_library(myproject ${MYPROJECT_SOURCES} ${MYPROJECT_PRIVATE_HEADERS})
 add_library(myproject::myproject ALIAS myproject)
 
 include(cmake/Dependencies.cmake)
 
-target_include_directories(myproject PUBLIC
-    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-    PRIVATE
-    "${PROJECT_SOURCE_DIR}/src"
+target_sources(myproject PUBLIC
+    FILE_SET HEADERS BASE_DIRS include FILES ${MYPROJECT_HEADERS}
 )
+target_include_directories(myproject PRIVATE src)
 target_link_libraries(myproject PRIVATE
     $<BUILD_INTERFACE:myproject_options>
 )
