@@ -1,10 +1,9 @@
+include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
 set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/myproject")
 
-install(TARGETS myproject EXPORT myprojectTargets)
-install(DIRECTORY "${PROJECT_SOURCE_DIR}/include/"
-    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+install(TARGETS myproject EXPORT myprojectTargets FILE_SET HEADERS)
 install(FILES "${PROJECT_SOURCE_DIR}/LICENSE"
     DESTINATION "${CMAKE_INSTALL_DOCDIR}")
 install(EXPORT myprojectTargets
